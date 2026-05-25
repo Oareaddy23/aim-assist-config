@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Roblox Aim Assist Config</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      background: #111;
+      color: #eee;
+    }
+    h1 {
+      text-align: center;
+      color: #4af;
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    input[type=range] {
+      width: 100%;
+    }
+    button {
+      margin-top: 30px;
+      padding: 12px 18px;
+      font-size: 18px;
+      background: #4af;
+      border: none;
+      color: #000;
+      cursor: pointer;
+      width: 100%;
+      border-radius: 6px;
+    }
+    button:hover {
+      background: #6cf;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Roblox Aim Assist Config</h1>
+
+  <label>
+    FOV: <span id="fovVal">25</span>
+    <input type="range" id="fov" min="5" max="60" value="25">
+  </label>
+
+  <label>
+    Min Strength: <span id="minVal">0.05</span>
+    <input type="range" id="min" min="0.01" max="0.3" step="0.01" value="0.05">
+  </label>
+
+  <label>
+    Max Strength: <span id="maxVal">0.35</span>
+    <input type="range" id="max" min="0.1" max="1" step="0.01" value="0.35">
+  </label>
+
+  <label>
+    Accel Rate: <span id="accelVal">0.02</span>
+    <input type="range" id="accel" min="0.005" max="0.1" step="0.005" value="0.02">
+  </label>
+
+  <button id="download">Download Config</button>
+
+  <script>
+    const fov = document.getElementById('fov');
+    const minS = document.getElementById('min');
+    const maxS = document.getElementById('max');
+    const accel = document.getElementById('accel');
+
+    const fovVal = document.getElementById('fovVal');
+    const minVal = document.getElementById('minVal');
+    const maxVal = document.getElementById('maxVal');
+    const accelVal = document.getElementById('accelVal');
+
+    [fov, minS, maxS, accel].forEach(input => {
+      input.addEventListener('input', () => {
+        fovVal.textContent = fov.value;
+        minVal.textContent = minS.value;
+        maxVal.textContent = maxS.value;
+        accelVal.textContent = accel.value;
+      });
+    });
+
+    document.getElementById('download').addEventListener('click', () => {
+      const config = {
+        Enabled: true,
+        FOV: parseFloat(fov.value),
+        MinStrength: parseFloat(minS.value),
+        MaxStrength: parseFloat(maxS.value),
+        AccelRate: parseFloat(accel.value)
+      };
+
+      const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'aim_config.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+
+</body>
+</html>
